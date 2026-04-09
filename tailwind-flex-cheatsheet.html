@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tailwind Flex Layout Cheatsheet</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --purple: #d2a8ff;
+    --orange: #ffa657;
+    --red: #f85149;
+    --yellow: #e3b341;
+    --teal: #39d353;
+    --code-bg: #161b22;
+    --tag-bg: #1f2937;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .site-header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .site-header .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+    background: #1f3a5f;
+    color: var(--accent);
+    border: 1px solid #1d4a7a;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ── LAYOUT ── */
+  .wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 32px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 52px;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0 20px;
+  }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 12px 16px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-head .label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .card-head .tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .card-head .tag.good { background: #0d2818; color: var(--green); border-color: #1a4731; }
+  .card-head .tag.warn { background: #2d1f0e; color: var(--orange); border-color: #5a3a15; }
+
+  /* ── CODE ── */
+  .code-block {
+    background: var(--code-bg);
+    border-top: 1px solid var(--border);
+    padding: 14px 16px;
+    font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+  .code-block pre { white-space: pre; }
+  .kw { color: var(--purple); }       /* HTML tags / keywords */
+  .cls { color: var(--accent); }      /* class= values */
+  .str { color: var(--orange); }      /* string values */
+  .cm { color: #5c6370; font-style: italic; } /* comments */
+  .hl { background: #2a2f3e; border-radius: 3px; padding: 0 2px; } /* highlight */
+
+  /* ── VISUAL DEMO ── */
+  .demo-area {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    padding: 16px;
+  }
+  .demo-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* flex demo boxes */
+  .d-flex { display: flex; gap: 6px; }
+  .d-flex.wrap { flex-wrap: wrap; }
+  .d-flex.col { flex-direction: column; }
+  .d-flex.center { justify-content: center; align-items: center; height: 64px; background: #0d1117; border-radius: 4px; }
+  .d-flex.between { justify-content: space-between; }
+  .d-flex.end { justify-content: flex-end; }
+  .d-flex.align-start { align-items: flex-start; }
+  .d-flex.align-center { align-items: center; }
+  .box {
+    background: #1d4a7a;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+  }
+  .box.tall { height: 56px; }
+  .box.short { height: 24px; }
+  .box.grow { flex: 1; }
+  .box.g { background: #0d2818; border-color: var(--green); color: var(--green); }
+  .box.o { background: #2d1f0e; border-color: var(--orange); color: var(--orange); }
+  .box.p { background: #2d2040; border-color: var(--purple); color: var(--purple); }
+
+  /* ── PROPS TABLE ── */
+  .props-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  .props-table th {
+    background: var(--bg3);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .props-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .props-table tr:last-child td { border-bottom: none; }
+  .props-table code {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11.5px;
+    font-family: 'SFMono-Regular', monospace;
+    color: var(--accent);
+  }
+  .props-table .desc { color: var(--muted); line-height: 1.5; }
+
+  /* ── PATTERN CARD (large) ── */
+  .pattern-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .pattern-head {
+    background: var(--bg3);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pattern-head .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .pattern-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 650px) { .pattern-body { grid-template-columns: 1fr; } }
+  .pattern-code {
+    padding: 16px;
+    border-right: 1px solid var(--border);
+    font-family: 'SFMono-Regular', monospace;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  @media (max-width: 650px) { .pattern-code { border-right: none; border-bottom: 1px solid var(--border); } }
+  .pattern-demo {
+    padding: 16px;
+    background: var(--code-bg);
+  }
+  .pattern-desc {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── SEEALSO / NOTE ── */
+  .note {
+    background: #111827;
+    border: 1px solid #1d4a7a;
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 16px;
+    line-height: 1.7;
+  }
+  .note strong { color: var(--accent); }
+
+  .tip {
+    background: #0d2818;
+    border: 1px solid #1a4731;
+    border-left: 3px solid var(--green);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #7ee8a2;
+    margin-top: 16px;
+    line-height: 1.7;
+  }
+  .tip strong { color: var(--green); }
+
+  .warn-box {
+    background: #2d1f0e;
+    border: 1px solid #5a3a15;
+    border-left: 3px solid var(--orange);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #ffc680;
+    margin-top: 16px;
+    line-height: 1.7;
+  }
+  .warn-box strong { color: var(--orange); }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 36px;
+    display: inline-block;
+    min-width: 260px;
+  }
+  .toc-title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .toc ol { padding-left: 18px; }
+  .toc li { font-size: 13px; line-height: 2; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ── MINI MOCKUP ── */
+  .mockup-frame {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 11px;
+  }
+  .mockup-nav {
+    height: 28px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot.r { background: #f85149; }
+  .dot.y { background: var(--yellow); }
+  .dot.g { background: var(--green); }
+  .mockup-body { padding: 10px; }
+  .m-sidebar {
+    width: 64px;
+    background: var(--bg3);
+    border-radius: 4px;
+    flex-shrink: 0;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px;
+  }
+  .m-item { height: 8px; background: var(--border); border-radius: 2px; }
+  .m-item.active { background: var(--accent); width: 80%; }
+  .m-content { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .m-card-row { display: flex; gap: 5px; flex: 1; }
+  .m-card { flex: 1; background: var(--bg3); border-radius: 4px; border: 1px solid var(--border); height: 36px; }
+  .m-line { height: 6px; background: var(--border); border-radius: 2px; }
+  .m-line.w60 { width: 60%; }
+  .m-line.w40 { width: 40%; }
+
+  /* スクロール改善 */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="sub">tailwindcss / layout</div>
+    <h1>Flex Layout Cheatsheet <span class="badge">v3.x / v4.x</span></h1>
+  </div>
+</header>
+
+<div class="wrapper">
+
+  <!-- TOC -->
+  <nav class="toc">
+    <div class="toc-title">目次</div>
+    <ol>
+      <li><a href="#mental-model">1. メンタルモデル：Container / Wrapper の役割</a></li>
+      <li><a href="#flex-basics">2. Flex の基本3原則</a></li>
+      <li><a href="#patterns">3. 頻出レイアウトパターン</a></li>
+      <li><a href="#sizing">4. 幅・高さの制御</a></li>
+      <li><a href="#responsive">5. レスポンシブ対応</a></li>
+      <li><a href="#gotchas">6. 現場のハマりどころ</a></li>
+    </ol>
+  </nav>
+
+  <!-- ─────────────────────────────────────
+       1. MENTAL MODEL
+  ───────────────────────────────────── -->
+  <section class="section" id="mental-model">
+    <h2 class="section-title">
+      <span class="icon" style="background:#1f3a5f; color:var(--accent);">1</span>
+      メンタルモデル：Container / Wrapper の役割
+    </h2>
+    <p class="section-desc">「何を制限するか」と「何を並べるか」を分けて考えるのが核心。</p>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="name">典型的な3層構造</div>
+        <span class="tag good">推奨パターン</span>
+      </div>
+      <div class="pattern-body">
+        <div class="pattern-code">
+<span class="cm">&lt;!-- ① サイト幅を制限する Wrapper --&gt;</span>
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"max-w-7xl mx-auto px-4"</span><span class="kw">&gt;</span>
+
+  <span class="cm">&lt;!-- ② アイテムを並べる Flex Container --&gt;</span>
+  <span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex gap-6"</span><span class="kw">&gt;</span>
+
+    <span class="cm">&lt;!-- ③ 子要素 (Flex Item) --&gt;</span>
+    <span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex-1"</span><span class="kw">&gt;</span>...<span class="kw">&lt;/div&gt;</span>
+    <span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"w-64 shrink-0"</span><span class="kw">&gt;</span>...<span class="kw">&lt;/div&gt;</span>
+
+  <span class="kw">&lt;/div&gt;</span>
+<span class="kw">&lt;/div&gt;</span>
+        </div>
+        <div class="pattern-demo">
+          <div class="demo-label">役割の分離</div>
+          <div style="font-size:12px; line-height:2; color:var(--muted);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--orange);display:inline-block;flex-shrink:0;"></span>
+              <span><strong style="color:var(--text);">Wrapper</strong> — 最大幅・中央揃え・余白</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;flex-shrink:0;"></span>
+              <span><strong style="color:var(--text);">Flex Container</strong> — 子を並べる方向・間隔</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;flex-shrink:0;"></span>
+              <span><strong style="color:var(--text);">Flex Item</strong> — 自分の幅・縮み具合</span>
+            </div>
+            <div style="margin-top:14px; border-radius:6px; overflow:hidden; border:1px solid var(--border);">
+              <div style="background:#2d1f0e; border:1px dashed var(--orange); border-radius:4px; padding:6px; margin:6px;">
+                <div style="display:flex; gap:5px;">
+                  <div style="flex:1; background:#0d2818; border:1px dashed var(--green); border-radius:3px; padding:5px 8px; font-size:10px; color:var(--green);">flex-1</div>
+                  <div style="width:48px; background:#1f2937; border:1px dashed var(--muted); border-radius:3px; padding:5px 8px; font-size:10px; color:var(--muted);">w-12</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pattern-desc">
+        <strong style="color:var(--text);">Wrapper</strong> は「コンテンツを画面中央に収める枠」。<code>max-w-*</code> + <code>mx-auto</code> が基本セット。<strong style="color:var(--text);">Flex Container</strong> は「子を並べる親」。<code>flex</code> + <code>gap-*</code> を置けば flex が始まる。<strong style="color:var(--text);">Flex Item</strong> は「自分がどう広がるか」を <code>flex-1</code> や <code>shrink-0</code> で宣言する。
+      </div>
+    </div>
+
+    <table class="props-table" style="margin-top:0; border: 1px solid var(--border); border-radius:8px; overflow:hidden;">
+      <thead>
+        <tr>
+          <th>役割</th>
+          <th>よく使うクラス</th>
+          <th>目的</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--orange); font-weight:600;">Wrapper / Container</td>
+          <td><code>max-w-screen-xl</code> <code>mx-auto</code> <code>px-4</code> <code>w-full</code></td>
+          <td class="desc">サイト幅を制限して中央揃え。padding で左右余白を確保する。</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent); font-weight:600;">Flex Container</td>
+          <td><code>flex</code> <code>flex-col</code> <code>gap-4</code> <code>items-center</code> <code>justify-between</code></td>
+          <td class="desc">直下の子要素を横 or 縦に並べる。gap で間隔を均一化。</td>
+        </tr>
+        <tr>
+          <td style="color:var(--green); font-weight:600;">Flex Item</td>
+          <td><code>flex-1</code> <code>flex-none</code> <code>shrink-0</code> <code>w-64</code> <code>min-w-0</code></td>
+          <td class="desc">自分がどれだけ広がる・縮む・固定するかを指示する。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─────────────────────────────────────
+       2. FLEX BASICS
+  ───────────────────────────────────── -->
+  <section class="section" id="flex-basics">
+    <h2 class="section-title">
+      <span class="icon" style="background:#1f3a5f; color:var(--accent);">2</span>
+      Flex の基本3原則
+    </h2>
+    <p class="section-desc">親に書くか、子に書くかを正確に把握する。混乱の9割はここ。</p>
+
+    <div class="grid-3">
+
+      <!-- 原則1: 方向 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="label">① 方向 (親に書く)</div>
+        </div>
+        <div class="code-block"><pre><span class="cm">/* 横並び（デフォルト）*/</span>
+<span class="cls">flex flex-row</span>
+
+<span class="cm">/* 縦並び */</span>
+<span class="cls">flex flex-col</span>
+
+<span class="cm">/* 逆順 */</span>
+<span class="cls">flex flex-row-reverse</span></pre></div>
+        <div class="demo-area">
+          <div class="demo-label">flex-row</div>
+          <div class="d-flex" style="margin-bottom:10px;">
+            <div class="box">A</div>
+            <div class="box">B</div>
+            <div class="box">C</div>
+          </div>
+          <div class="demo-label">flex-col</div>
+          <div class="d-flex col" style="gap:5px;">
+            <div class="box" style="width:100%;">A</div>
+            <div class="box" style="width:100%;">B</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 原則2: 揃え -->
+      <div class="card">
+        <div class="card-head">
+          <div class="label">② 揃え (親に書く)</div>
+        </div>
+        <div class="code-block"><pre><span class="cm">/* 主軸（横）の揃え */</span>
+<span class="cls">justify-start</span>   <span class="cm">← default</span>
+<span class="cls">justify-center</span>
+<span class="cls">justify-end</span>
+<span class="cls">justify-between</span>
+<span class="cls">justify-around</span>
+
+<span class="cm">/* 交差軸（縦）の揃え */</span>
+<span class="cls">items-start</span>
+<span class="cls">items-center</span>
+<span class="cls">items-end</span>
+<span class="cls">items-stretch</span>  <span class="cm">← default</span></pre></div>
+        <div class="demo-area">
+          <div class="demo-label">justify-between + items-center</div>
+          <div class="d-flex between align-center" style="background:#0d1117; padding:6px; border-radius:4px; gap:6px;">
+            <div class="box">A</div>
+            <div class="box tall">B</div>
+            <div class="box short">C</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 原則3: 伸縮 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="label">③ 伸縮 (子に書く)</div>
+        </div>
+        <div class="code-block"><pre><span class="cm">/* 余白を均等取得 */</span>
+<span class="cls">flex-1</span>      <span class="cm">= grow:1 shrink:1</span>
+
+<span class="cm">/* 伸縮しない（固定幅用）*/</span>
+<span class="cls">flex-none</span>   <span class="cm">= grow:0 shrink:0</span>
+<span class="cls">shrink-0</span>    <span class="cm">= shrinkのみ0</span>
+
+<span class="cm">/* grow比率を指定 */</span>
+<span class="cls">grow</span>        <span class="cm">= grow:1</span>
+<span class="cls">grow-0</span>      <span class="cm">= grow:0</span></pre></div>
+        <div class="demo-area">
+          <div class="demo-label">flex-none + flex-1 + flex-none</div>
+          <div class="d-flex" style="gap:5px;">
+            <div class="box o" style="width:40px;flex:none;">固定</div>
+            <div class="box g grow">flex-1</div>
+            <div class="box o" style="width:40px;flex:none;">固定</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:16px;">
+      <strong>覚え方：</strong> justify は「主軸（flex-direction の向き）」、items は「交差軸（垂直方向）」。<code>flex-row</code> なら justify=横、items=縦。<code>flex-col</code> なら justify=縦、items=横。
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────
+       3. PATTERNS
+  ───────────────────────────────────── -->
+  <section class="section" id="patterns">
+    <h2 class="section-title">
+      <span class="icon" style="background:#1f3a5f; color:var(--accent);">3</span>
+      頻出レイアウトパターン
+    </h2>
+    <p class="section-desc">どのプロジェクトでも使い回せるパターン集。コピペして使う。</p>
+
+    <!-- P1: Holy Grail -->
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="name">① Holy Grail Layout（ヘッダー・サイドバー・フッター）</div>
+        <span class="tag good">最頻出</span>
+      </div>
+      <div class="pattern-body">
+        <div class="pattern-code">
+<span class="kw">&lt;body</span> <span class="cls">class</span>=<span class="str">"flex flex-col min-h-screen"</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;header</span> <span class="cls">class</span>=<span class="str">"h-16 shrink-0"</span><span class="kw">&gt;</span>...<span class="kw">&lt;/header&gt;</span>
+
+  <span class="cm">&lt;!-- メインエリアを横に並べる --&gt;</span>
+  <span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex flex-1 min-h-0"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;aside</span> <span class="cls">class</span>=<span class="str">"w-64 shrink-0"</span><span class="kw">&gt;</span>...<span class="kw">&lt;/aside&gt;</span>
+    <span class="kw">&lt;main</span>  <span class="cls">class</span>=<span class="str">"flex-1 min-w-0 overflow-y-auto"</span><span class="kw">&gt;</span>
+      ...<span class="kw">&lt;/main&gt;</span>
+  <span class="kw">&lt;/div&gt;</span>
+
+  <span class="kw">&lt;footer</span> <span class="cls">class</span>=<span class="str">"h-12 shrink-0"</span><span class="kw">&gt;</span>...<span class="kw">&lt;/footer&gt;</span>
+
+<span class="kw">&lt;/body&gt;</span>
+        </div>
+        <div class="pattern-demo">
+          <div class="demo-label">プレビュー</div>
+          <div class="mockup-frame" style="height:120px; display:flex; flex-direction:column;">
+            <div class="mockup-nav"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+            <div style="display:flex; flex:1; overflow:hidden;">
+              <div class="m-sidebar"></div>
+              <div style="flex:1; padding:8px; display:flex; flex-direction:column; gap:5px; overflow:hidden;">
+                <div class="m-line" style="width:80%;"></div>
+                <div class="m-card-row" style="flex:1;">
+                  <div class="m-card"></div>
+                  <div class="m-card"></div>
+                </div>
+              </div>
+            </div>
+            <div style="height:18px; background:var(--bg3); border-top:1px solid var(--border);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pattern-desc">
+        ポイントは <code>body</code> を <code>flex-col min-h-screen</code> にして、中段の div に <code>flex-1 min-h-0</code> を付けること。<code>min-h-0</code> がないと overflow が効かず、サイドバーがはみ出す。
+      </div>
+    </div>
+
+    <!-- P2: Navbar -->
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="name">② Navbar（ロゴ左・ナビ右）</div>
+        <span class="tag good">最頻出</span>
+      </div>
+      <div class="pattern-body">
+        <div class="pattern-code">
+<span class="kw">&lt;nav</span> <span class="cls">class</span>=<span class="str">"flex items-center
+            justify-between
+            h-16 px-6"</span><span class="kw">&gt;</span>
+
+  <span class="cm">&lt;!-- 左: ロゴ（縮まない）--&gt;</span>
+  <span class="kw">&lt;a</span> <span class="cls">class</span>=<span class="str">"shrink-0"</span><span class="kw">&gt;</span>Logo<span class="kw">&lt;/a&gt;</span>
+
+  <span class="cm">&lt;!-- 中央: 任意のスペーサー --&gt;</span>
+  <span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex-1"</span> <span class="kw">/&gt;</span>
+
+  <span class="cm">&lt;!-- 右: リンク群 --&gt;</span>
+  <span class="kw">&lt;ul</span> <span class="cls">class</span>=<span class="str">"flex items-center gap-6
+              shrink-0"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;li&gt;</span>...<span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;/ul&gt;</span>
+
+<span class="kw">&lt;/nav&gt;</span>
+        </div>
+        <div class="pattern-demo">
+          <div class="demo-label">プレビュー</div>
+          <div style="background:var(--bg3); border-radius:6px; border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 12px; height:36px;">
+            <div style="font-size:12px; font-weight:700; color:var(--accent);">Logo</div>
+            <div style="display:flex; gap:12px; font-size:11px; color:var(--muted);">
+              <span>Docs</span><span>Blog</span><span style="background:var(--accent); color:#000; padding:2px 10px; border-radius:4px; font-weight:600;">Sign in</span>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:11px; color:var(--muted); line-height:1.8;">
+            中央に <code>flex-1</code> の div を置くのが<br>「スペーサー」テクニック。
+          </div>
+        </div>
+      </div>
+      <div class="pattern-desc">
+        <code>justify-between</code> でも実現できるが、検索バー等を中央に置きたい場合は flex-1 スペーサーの方が柔軟。<code>shrink-0</code> でロゴとリンク群が縮まないよう保護する。
+      </div>
+    </div>
+
+    <!-- P3: Card Grid -->
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="name">③ カードグリッド（折り返し）</div>
+      </div>
+      <div class="pattern-body">
+        <div class="pattern-code">
+<span class="cm">&lt;!-- flex + wrap パターン --&gt;</span>
+<span class="kw">&lt;ul</span> <span class="cls">class</span>=<span class="str">"flex flex-wrap gap-4"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;li</span> <span class="cls">class</span>=<span class="str">"w-72"</span><span class="kw">&gt;</span>Card<span class="kw">&lt;/li&gt;</span>
+<span class="kw">&lt;/ul&gt;</span>
+
+<span class="cm">&lt;!-- grid パターン（推奨）--&gt;</span>
+<span class="kw">&lt;ul</span> <span class="cls">class</span>=<span class="str">"grid
+       grid-cols-[repeat(auto-fill,
+                 minmax(280px,1fr))]
+       gap-4"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;li</span><span class="kw">&gt;</span>Card<span class="kw">&lt;/li&gt;</span>
+<span class="kw">&lt;/ul&gt;</span>
+        </div>
+        <div class="pattern-demo">
+          <div class="demo-label">flex-wrap の動き</div>
+          <div class="d-flex wrap" style="gap:5px;">
+            <div class="box g" style="width:60px;">A</div>
+            <div class="box g" style="width:80px;">B</div>
+            <div class="box g" style="width:70px;">C</div>
+            <div class="box g" style="width:90px;">D</div>
+            <div class="box g" style="width:60px;">E</div>
+          </div>
+        </div>
+      </div>
+      <div class="pattern-desc">
+        均等な列数で折り返すなら <strong style="color:var(--text);">CSS Grid の auto-fill/minmax</strong> が適切。flex-wrap は幅が不揃いなアイテム（タグ、バッジ等）に向いている。用途に応じて使い分ける。
+      </div>
+    </div>
+
+    <!-- P4: Media Object -->
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="name">④ Media Object（アイコン + テキスト）</div>
+        <span class="tag good">最頻出</span>
+      </div>
+      <div class="pattern-body">
+        <div class="pattern-code">
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex items-start gap-3"</span><span class="kw">&gt;</span>
+
+  <span class="cm">&lt;!-- 左: 固定サイズ画像・アイコン --&gt;</span>
+  <span class="kw">&lt;img</span> <span class="cls">class</span>=<span class="str">"size-10 shrink-0
+             rounded-full"</span> <span class="kw">/&gt;</span>
+
+  <span class="cm">&lt;!-- 右: テキスト（min-w-0 必須）--&gt;</span>
+  <span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"min-w-0"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;p</span> <span class="cls">class</span>=<span class="str">"truncate"</span><span class="kw">&gt;</span>長いテキスト...<span class="kw">&lt;/p&gt;</span>
+    <span class="kw">&lt;p</span> <span class="cls">class</span>=<span class="str">"text-sm text-muted"</span><span class="kw">&gt;</span>sub<span class="kw">&lt;/p&gt;</span>
+  <span class="kw">&lt;/div&gt;</span>
+
+<span class="kw">&lt;/div&gt;</span>
+        </div>
+        <div class="pattern-demo">
+          <div class="demo-label">プレビュー</div>
+          <div style="display:flex; align-items:flex-start; gap:10px; background:var(--bg3); border-radius:6px; padding:10px; border:1px solid var(--border);">
+            <div style="width:32px; height:32px; border-radius:50%; background:#1f3a5f; border:1px solid var(--accent); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--accent);">YK</div>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">yamada.keita@example-verylongdomain.co.jp</div>
+              <div style="font-size:11px; color:var(--muted);">2 時間前</div>
+            </div>
+          </div>
+          <div style="margin-top:8px; font-size:11px; color:var(--muted);">min-w-0 がないと truncate が効かない</div>
+        </div>
+      </div>
+      <div class="pattern-desc">
+        <strong style="color:var(--orange);">min-w-0 は必須。</strong> flex item はデフォルトで <code>min-width: auto</code> を持つため、テキストが長いとはみ出す。テキスト側の div に <code>min-w-0</code> を付けることで truncate・overflow が正しく動く。
+      </div>
+    </div>
+
+    <!-- P5: Sticky Footer -->
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="name">⑤ Sticky Footer（コンテンツが短くてもフッターが最下部）</div>
+      </div>
+      <div class="pattern-body">
+        <div class="pattern-code">
+<span class="kw">&lt;html</span> <span class="cls">class</span>=<span class="str">"h-full"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;body</span> <span class="cls">class</span>=<span class="str">"flex flex-col
+            min-h-full"</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;header&gt;</span>...<span class="kw">&lt;/header&gt;</span>
+
+  <span class="cm">&lt;!-- main が余白を埋める --&gt;</span>
+  <span class="kw">&lt;main</span> <span class="cls">class</span>=<span class="str">"flex-1"</span><span class="kw">&gt;</span>
+    コンテンツが少なくても OK
+  <span class="kw">&lt;/main&gt;</span>
+
+  <span class="kw">&lt;footer&gt;</span>常に最下部<span class="kw">&lt;/footer&gt;</span>
+
+<span class="kw">&lt;/body&gt;</span>
+        </div>
+        <div class="pattern-demo">
+          <div class="demo-label">仕組み</div>
+          <div style="border:1px solid var(--border); border-radius:6px; overflow:hidden; height:100px; display:flex; flex-direction:column; font-size:11px;">
+            <div style="background:var(--bg3); padding:5px 8px; border-bottom:1px solid var(--border); color:var(--muted);">header</div>
+            <div style="flex:1; padding:8px; color:var(--muted);">main (flex-1 → 余白を全部取る)</div>
+            <div style="background:var(--bg3); padding:5px 8px; border-top:1px solid var(--border); color:var(--muted);">footer</div>
+          </div>
+        </div>
+      </div>
+      <div class="pattern-desc">
+        <code>html</code> と <code>body</code> の両方に高さが必要。<code>html</code> に <code>h-full</code>、<code>body</code> に <code>min-h-full</code>（または <code>min-h-screen</code>）。<code>main</code> の <code>flex-1</code> が残りスペースを占有することでフッターが押し下げられる。
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ─────────────────────────────────────
+       4. SIZING
+  ───────────────────────────────────── -->
+  <section class="section" id="sizing">
+    <h2 class="section-title">
+      <span class="icon" style="background:#1f3a5f; color:var(--accent);">4</span>
+      幅・高さの制御
+    </h2>
+    <p class="section-desc">flex と width の組み合わせ方。これが一番混乱しやすい。</p>
+
+    <table class="props-table" style="border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+      <thead>
+        <tr>
+          <th>したいこと</th>
+          <th>書くクラス（子に）</th>
+          <th>補足</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>余ったスペースを均等に取る</td>
+          <td><code>flex-1</code></td>
+          <td class="desc">grow:1, shrink:1, basis:0%。複数子要素全員に付けると等幅になる。</td>
+        </tr>
+        <tr>
+          <td>固定幅にして縮まない</td>
+          <td><code>w-64 shrink-0</code> または <code>flex-none</code></td>
+          <td class="desc">サイドバーや画像など。shrink-0 を忘れると画面が狭い時に縮む。</td>
+        </tr>
+        <tr>
+          <td>内容に合わせた幅（伸縮なし）</td>
+          <td><code>flex-none</code> または何も書かない</td>
+          <td class="desc">grow も shrink もしない。ボタン・バッジ等に。</td>
+        </tr>
+        <tr>
+          <td>最大幅を超えないが縮む</td>
+          <td><code>max-w-sm shrink</code></td>
+          <td class="desc">flex-basis を指定しない場合、width がそのまま flex-basis になる。</td>
+        </tr>
+        <tr>
+          <td>テキストが長くても折り返す</td>
+          <td><code>min-w-0</code>（親 flex item に）</td>
+          <td class="desc">flex item の min-width:auto 上書き。truncate/break-words の前提条件。</td>
+        </tr>
+        <tr>
+          <td>2:1 の比率で幅を分ける</td>
+          <td>左: <code>basis-2/3</code>、右: <code>basis-1/3</code></td>
+          <td class="desc">または Tailwind JIT: <code>basis-[66.66%]</code>。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-head"><div class="label">flex-1 の仕組み</div></div>
+        <div class="code-block"><pre><span class="cm">/* flex-1 の正体 */</span>
+flex-grow: 1;
+flex-shrink: 1;
+flex-basis: 0%;
+
+<span class="cm">/* w-* を使うなら basis を指定 */</span>
+<span class="cls">basis-64</span>  <span class="cm">→ flex-basis: 16rem</span>
+<span class="cls">grow</span>      <span class="cm">→ flex-grow: 1</span>
+
+<span class="cm">/* 等分したい場合 */</span>
+<span class="cm">/* 子全員に flex-1 */</span></pre></div>
+        <div class="demo-area">
+          <div class="d-flex" style="gap:5px;">
+            <div class="box g grow">flex-1</div>
+            <div class="box g grow">flex-1</div>
+            <div class="box g grow">flex-1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="label">よくある間違い</div><span class="tag warn">注意</span></div>
+        <div class="code-block"><pre><span class="cm">/* NG: flex-1 なのに w-64 */</span>
+<span class="cls">flex-1 w-64</span>
+<span class="cm">→ basis:0% が w-64 を上書き</span>
+
+<span class="cm">/* OK: 固定幅にしたいなら */</span>
+<span class="cls">w-64 shrink-0</span>
+
+<span class="cm">/* NG: truncate だけ書く */</span>
+<span class="cls">truncate</span>
+<span class="cm">→ 親に min-w-0 がないと効かない</span>
+
+<span class="cm">/* OK */</span>
+親: <span class="cls">min-w-0</span>, 子: <span class="cls">truncate</span></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────
+       5. RESPONSIVE
+  ───────────────────────────────────── -->
+  <section class="section" id="responsive">
+    <h2 class="section-title">
+      <span class="icon" style="background:#1f3a5f; color:var(--accent);">5</span>
+      レスポンシブ対応
+    </h2>
+    <p class="section-desc">Tailwind はモバイルファースト。sm: / md: / lg: でブレークポイントを上書きする。</p>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="name">モバイル縦並び → デスクトップ横並び（最頻出パターン）</div>
+      </div>
+      <div class="pattern-body">
+        <div class="pattern-code">
+<span class="cm">&lt;!-- SP: 縦 / PC: 横 --&gt;</span>
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex flex-col
+            md:flex-row gap-6"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;aside</span> <span class="cls">class</span>=<span class="str">"w-full md:w-64
+               md:shrink-0"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;/aside&gt;</span>
+  <span class="kw">&lt;main</span> <span class="cls">class</span>=<span class="str">"flex-1 min-w-0"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;/main&gt;</span>
+<span class="kw">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- 非表示 / 表示の切り替え --&gt;</span>
+<span class="kw">&lt;nav</span> <span class="cls">class</span>=<span class="str">"hidden md:flex gap-4"</span><span class="kw">&gt;</span>
+  Desktop Nav
+<span class="kw">&lt;/nav&gt;</span>
+<span class="kw">&lt;button</span> <span class="cls">class</span>=<span class="str">"md:hidden"</span><span class="kw">&gt;</span>
+  ☰ Menu
+<span class="kw">&lt;/button&gt;</span>
+        </div>
+        <div class="pattern-demo">
+          <div class="demo-label">ブレークポイント早見表</div>
+          <table style="width:100%; font-size:11px; border-collapse:collapse; color:var(--muted);">
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:5px 0; font-weight:600; color:var(--text);">prefix</td>
+              <td style="padding:5px 0; color:var(--accent);">min-width</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:4px 0;">（なし）</td><td>0px～ (mobile)</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td><code>sm:</code></td><td>640px～</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td><code>md:</code></td><td>768px～</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td><code>lg:</code></td><td>1024px～</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td><code>xl:</code></td><td>1280px～</td></tr>
+            <tr><td><code>2xl:</code></td><td>1536px～</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="pattern-desc">
+        <strong style="color:var(--text);">モバイルファースト</strong>：prefix なし = 最小幅0pxから適用。<code>md:flex-row</code> は 768px 以上でのみ適用される。「デスクトップで非表示」は <code>lg:hidden</code>（大画面で hidden）。
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>現場のセオリー：</strong> レスポンシブで最初に決めるのは「何px でレイアウトが変わるか」。多くのプロジェクトでは <code>md:</code>（768px）が1回の折り返しポイントになる。それ以上細かくすると管理コストが増す。
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────
+       6. GOTCHAS
+  ───────────────────────────────────── -->
+  <section class="section" id="gotchas">
+    <h2 class="section-title">
+      <span class="icon" style="background:#1f3a5f; color:var(--accent);">6</span>
+      現場のハマりどころ
+    </h2>
+    <p class="section-desc">「なぜ効かない？」の9割はこれ。</p>
+
+    <div class="grid-2">
+
+      <div class="card">
+        <div class="card-head"><div class="label">overflow が効かない</div><span class="tag warn">頻出</span></div>
+        <div class="code-block"><pre><span class="cm">/* NG */</span>
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex flex-1"</span><span class="kw">&gt;</span>  <span class="cm">← min-h-0 なし</span>
+  <span class="kw">&lt;main</span> <span class="cls">class</span>=<span class="str">"overflow-y-auto"</span><span class="kw">&gt;</span>
+
+<span class="cm">/* OK */</span>
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex flex-1 <span class="hl">min-h-0</span>"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;main</span> <span class="cls">class</span>=<span class="str">"flex-1 overflow-y-auto"</span><span class="kw">&gt;</span></pre></div>
+        <div class="demo-area" style="font-size:12px; color:var(--muted); line-height:1.7;">
+          flex item の <code>min-height</code> は デフォルト <code>auto</code>（コンテンツ高さ）。<code>min-h-0</code> で 0 にしないと overflow が計算できない。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="label">truncate が効かない</div><span class="tag warn">頻出</span></div>
+        <div class="code-block"><pre><span class="cm">/* NG */</span>
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;span</span> <span class="cls">class</span>=<span class="str">"truncate"</span><span class="kw">&gt;</span>長い...<span class="kw">&lt;/span&gt;</span>
+
+<span class="cm">/* OK */</span>
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;span</span> <span class="cls">class</span>=<span class="str">"<span class="hl">min-w-0</span> truncate"</span><span class="kw">&gt;</span>長い...<span class="kw">&lt;/span&gt;</span>
+  <span class="cm">&lt;!-- または親に min-w-0 --&gt;</span></pre></div>
+        <div class="demo-area" style="font-size:12px; color:var(--muted); line-height:1.7;">
+          flex item の <code>min-width: auto</code> がテキスト幅まで広がるため。<code>min-w-0</code> で 0 にリセット。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="label">gap が効かない / 余白がダブる</div><span class="tag warn">頻出</span></div>
+        <div class="code-block"><pre><span class="cm">/* NG: gap と margin を混在 */</span>
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex gap-4"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"mr-4"</span><span class="kw">&gt;</span>...<span class="kw">&lt;/div&gt;</span>  <span class="cm">← 二重に</span>
+
+<span class="cm">/* OK: gap に統一 */</span>
+<span class="kw">&lt;div</span> <span class="cls">class</span>=<span class="str">"flex gap-4"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;div&gt;</span>...<span class="kw">&lt;/div&gt;</span>  <span class="cm">← 子に margin 不要</span></pre></div>
+        <div class="demo-area" style="font-size:12px; color:var(--muted); line-height:1.7;">
+          gap を使えば子要素に margin を書かなくて良い。gap + margin を両方使うと余白がダブる。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="label">flex-col なのに高さが広がらない</div><span class="tag warn">頻出</span></div>
+        <div class="code-block"><pre><span class="cm">/* NG: 高さの親チェーンが切れている */</span>
+<span class="kw">&lt;html&gt;</span>  <span class="cm">← h-full なし</span>
+<span class="kw">&lt;body</span> <span class="cls">class</span>=<span class="str">"flex flex-col min-h-screen"</span><span class="kw">&gt;</span>
+
+<span class="cm">/* OK: html から繋げる */</span>
+<span class="kw">&lt;html</span> <span class="cls">class</span>=<span class="str">"h-full"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;body</span> <span class="cls">class</span>=<span class="str">"flex flex-col h-full"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;main</span> <span class="cls">class</span>=<span class="str">"flex-1"</span><span class="kw">&gt;</span>...</pre></div>
+        <div class="demo-area" style="font-size:12px; color:var(--muted); line-height:1.7;">
+          <code>h-full</code> は親の高さを参照する。親が高さ未定だと 0 になる。<code>html</code> まで遡って繋げる必要がある。
+        </div>
+      </div>
+
+    </div>
+
+    <div class="warn-box" style="margin-top:16px;">
+      <strong>デバッグの鉄則：</strong> 効かないと思ったら DevTools で「どの要素が意図外の幅/高さを持っているか」を確認する。flex item を <code>outline: 1px solid red</code> で可視化すると原因が一目でわかる。Tailwind では <code>outline outline-red-500</code> クラスが使える。
+    </div>
+
+    <!-- Quick Reference Table -->
+    <h3 style="font-size:15px; font-weight:600; margin-top:36px; margin-bottom:12px; color:var(--text);">クイックリファレンス：よく使うクラスまとめ</h3>
+    <table class="props-table" style="border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+      <thead>
+        <tr>
+          <th>分類</th>
+          <th>クラス</th>
+          <th>CSS の意味</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="4" style="color:var(--accent); font-weight:600; vertical-align:top; padding-top:10px;">Container<br><span style="color:var(--muted); font-size:11px; font-weight:400;">（主に親）</span></td>
+          <td><code>flex</code></td><td class="desc">display: flex</td></tr>
+        <tr><td><code>flex-col</code></td><td class="desc">flex-direction: column</td></tr>
+        <tr><td><code>flex-wrap</code></td><td class="desc">flex-wrap: wrap</td></tr>
+        <tr><td><code>gap-4</code></td><td class="desc">gap: 1rem（子間の余白）</td></tr>
+
+        <tr><td rowspan="4" style="color:var(--purple); font-weight:600; vertical-align:top; padding-top:10px;">Alignment<br><span style="color:var(--muted); font-size:11px; font-weight:400;">（主に親）</span></td>
+          <td><code>justify-center</code></td><td class="desc">主軸で中央揃え</td></tr>
+        <tr><td><code>justify-between</code></td><td class="desc">主軸で両端揃え</td></tr>
+        <tr><td><code>items-center</code></td><td class="desc">交差軸で中央揃え</td></tr>
+        <tr><td><code>items-stretch</code></td><td class="desc">交差軸で引き伸ばし（default）</td></tr>
+
+        <tr><td rowspan="5" style="color:var(--green); font-weight:600; vertical-align:top; padding-top:10px;">Sizing<br><span style="color:var(--muted); font-size:11px; font-weight:400;">（子に）</span></td>
+          <td><code>flex-1</code></td><td class="desc">grow:1 shrink:1 basis:0%</td></tr>
+        <tr><td><code>flex-none</code></td><td class="desc">grow:0 shrink:0（固定）</td></tr>
+        <tr><td><code>shrink-0</code></td><td class="desc">flex-shrink:0（縮まない）</td></tr>
+        <tr><td><code>grow</code></td><td class="desc">flex-grow:1（余白を取る）</td></tr>
+        <tr><td><code>min-w-0</code></td><td class="desc">min-width:0（テキスト truncate に必要）</td></tr>
+
+        <tr><td rowspan="3" style="color:var(--orange); font-weight:600; vertical-align:top; padding-top:10px;">Wrapper<br><span style="color:var(--muted); font-size:11px; font-weight:400;">（幅制限）</span></td>
+          <td><code>max-w-7xl</code></td><td class="desc">max-width: 80rem（1280px）</td></tr>
+        <tr><td><code>mx-auto</code></td><td class="desc">margin-inline: auto（水平中央）</td></tr>
+        <tr><td><code>px-4 sm:px-6</code></td><td class="desc">レスポンシブな左右 padding</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FOOTER -->
+  <div style="border-top: 1px solid var(--border); padding-top: 24px; font-size: 12px; color: var(--muted); line-height: 2;">
+    Tailwind CSS v3.x / v4.x 対応 · 文字装飾・Grid・アニメーションは別シートを参照
+  </div>
+
+</div>
+</body>
+</html>
